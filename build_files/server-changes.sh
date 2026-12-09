@@ -2,18 +2,6 @@
 
 set ${SET_X:+-x} -eou pipefail
 
-
-### Test out zrs - NOT WORKING because there's a strict requirement on docker-ce
-tee /etc/yum.repos.d/zrs-edge.repo << 'EOF'
-[zrs-edge]
-name=ZRS edge
-baseurl=https://us-central1-yum.pkg.dev/projects/zrs-app/zrs-rpm-edge
-enabled=1
-gpgcheck=0
-EOF
-
-dnf5 install -y zrs
-
 # add vector for log and metric shipping
 tee /etc/yum.repos.d/vector.repo << 'EOF'
 [vector]
@@ -29,6 +17,18 @@ gpgkey=https://keys.datadoghq.com/DATADOG_RPM_KEY_CURRENT.public
 EOF
 
 dnf5 install -y vector
+
+# add rex server
+tee /etc/yum.repos.d/rex.repo << 'EOF'
+[rex]
+name=Rex (stable)
+baseurl=https://pkgs.superlogical.com/rex/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://pkgs.superlogical.com/rex/keys/rex.asc
+EOF
+dnf5 install -y rex
 
 #### Make `ucore-brew` package additions
 

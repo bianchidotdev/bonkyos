@@ -18,16 +18,7 @@ set ${SET_X:+-x} -eou pipefail
 #
 # dnf5 install -y vector
 
-# add rex server
-tee /etc/yum.repos.d/rex.repo << 'EOF'
-[rex]
-name=Rex (stable)
-baseurl=https://pkgs.superlogical.com/rex/rpm/stable/$basearch
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://pkgs.superlogical.com/rex/keys/rex.asc
-EOF
+printf '[rex]\nname=Rex (stable)\nbaseurl=https://pkgs.superlogical.com/rex/rpm/stable/$basearch\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=https://pkgs.superlogical.com/rex/keys/rex.asc\n' | install -m 0644 /dev/stdin /etc/yum.repos.d/rex.repo
 dnf5 install -y rex
 
 #### Make `ucore-brew` package additions

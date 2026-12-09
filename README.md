@@ -13,13 +13,13 @@ Based on CoreOS.
 From existing Fedora CoreOS installation, first rebase to one unverified registry
 
 ```bash
-sudo bootc switch ghcr.io/bianchidotdev/bonkyos:server
+sudo bootc switch ghcr.io/bianchidotdev/bonkyos:ucore
 ```
 
 Now we have the container signatures and can use the signed one
 
 ```bash
-sudo bootc switch --enforce-container-sigpolicy ghcr.io/bianchidotdev/bonkyos:server
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/bianchidotdev/bonkyos:ucore
 ```
 
 #### New installation

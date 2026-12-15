@@ -9,10 +9,17 @@ set -ouex pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
-case "${IMAGE}" in
-"server"*)
+case "${BASE_IMAGE}" in
+"ucore"*)
     echo "::group:: ===Server Changes==="
     /ctx/server-changes.sh
+    echo "::endgroup::"
+    # allows the case statement to match subsequent clauses
+    ;&
+
+  "ucore-hci"*)
+    echo "::group:: ===HCI Changes==="
+    /ctx/hci-changes.sh
     echo "::endgroup::"
     ;;
 esac

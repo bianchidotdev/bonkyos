@@ -11,24 +11,24 @@ set -ouex pipefail
 
 case "${BASE_IMAGE}" in
 "ucore"*)
-    echo "::group:: ===Server Changes==="
-    /ctx/server-changes.sh
-    echo "::endgroup::"
-    # allows the case statement to match subsequent clauses
-    ;&
+	echo "::group:: ===Server Changes==="
+	/ctx/server-changes.sh
+	echo "::endgroup::"
+	# allows the case statement to match subsequent clauses
+	;;&
 
-  "ucore-hci"*)
-    echo "::group:: ===HCI Changes==="
-    /ctx/hci-changes.sh
-    echo "::endgroup::"
-    ;;
+"ucore-hci"*)
+	echo "::group:: ===HCI Changes==="
+	/ctx/hci-changes.sh
+	echo "::endgroup::"
+	;;
 esac
 
 # this installs a package from fedora repos
 echo "Installing packages: jq zsh"
 dnf5 install -y \
-  jq \
-  zsh
+	jq \
+	zsh
 
 # Use a COPR Example:
 #
